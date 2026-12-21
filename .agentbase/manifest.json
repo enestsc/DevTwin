@@ -1,0 +1,254 @@
+{
+  "schema_version": 1,
+  "version": "0.1.0",
+  "files": {
+    ".agentbase/policy.md": {
+      "kind": "file",
+      "sha256": "2ae5d9e43fdf4552ae1e587894fa2d4a8831b02cd085a050c9f0bbe770d05374"
+    },
+    ".agentbase/licenses/superpowers.md": {
+      "kind": "file",
+      "sha256": "a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400"
+    },
+    ".agentbase/roles/architect.md": {
+      "kind": "file",
+      "sha256": "b8c173a3272e3118fd2fb2874e559fa7318f7e0c0131db6e0ab52c774f74b7bb"
+    },
+    ".claude/agents/agentbase-architect.md": {
+      "kind": "file",
+      "sha256": "550aa8d7cf57d60ecabfa41f5e41c841ac829e2d385ef5874925e6247df99cff"
+    },
+    ".agentbase/roles/task-planner.md": {
+      "kind": "file",
+      "sha256": "bd2cfdcba5abaa08b7f5bd7c281b065dd9eed47177354a19e90e13d4ee73ba86"
+    },
+    ".claude/agents/agentbase-task-planner.md": {
+      "kind": "file",
+      "sha256": "50ba9f1d2a96dc745a773e4d31011caa6e039818ced4843a9edc2e1ae6966b7c"
+    },
+    ".agentbase/roles/codebase-explorer.md": {
+      "kind": "file",
+      "sha256": "b80aaacc5278bdc432eb2d9b249137a67cf5c2ff7d8a9c7708e42b41aa60a4c0"
+    },
+    ".claude/agents/agentbase-codebase-explorer.md": {
+      "kind": "file",
+      "sha256": "4a899d536caa9fd1e17fd1733ff4551f23fd3d78da7cbcdc70f3815e356a8c04"
+    },
+    ".agentbase/roles/frontend-engineer.md": {
+      "kind": "file",
+      "sha256": "a0e0e0d279b201aa6de26ab73da88886b75b486cf9c0d8a2f7b084b85acd1e4c"
+    },
+    ".claude/agents/agentbase-frontend-engineer.md": {
+      "kind": "file",
+      "sha256": "fe448d08a28784a2725a89f8f945797818bf145e7b4220b80fab2ee2b64e89a3"
+    },
+    ".agentbase/roles/backend-engineer.md": {
+      "kind": "file",
+      "sha256": "66e23d57c1524ae00e6786174b6fed103bcc36e79ba79f8c828894054fcb9ffa"
+    },
+    ".claude/agents/agentbase-backend-engineer.md": {
+      "kind": "file",
+      "sha256": "f63c8939506efce2e336db2a7ca0352e4a4fa548f1aa7ca517985fc957195332"
+    },
+    ".agentbase/roles/database-engineer.md": {
+      "kind": "file",
+      "sha256": "3f4dcb783f4682235416f4b19316695489ad3399e66b73d55c877242425de915"
+    },
+    ".claude/agents/agentbase-database-engineer.md": {
+      "kind": "file",
+      "sha256": "87755192a717996cbaf7d99a8b1a9956dc6fbccc3cd90e32d4936d5701bcd524"
+    },
+    ".agentbase/roles/ai-ml-engineer.md": {
+      "kind": "file",
+      "sha256": "15ad64d0d05b60fb50b8914d437718fd176274a27ae6bf161770ffec9e13d7df"
+    },
+    ".claude/agents/agentbase-ai-ml-engineer.md": {
+      "kind": "file",
+      "sha256": "1c3160ec7c48f83ee665db7c483726ae403d97e0c1778ebda9b6f40df0a710e9"
+    },
+    ".agentbase/roles/devops-engineer.md": {
+      "kind": "file",
+      "sha256": "c74b2b257cf1ced4ea10f9215e9577cfd0b9f2e71c2c04904fcc7f9603a29f17"
+    },
+    ".claude/agents/agentbase-devops-engineer.md": {
+      "kind": "file",
+      "sha256": "79c372d0db6d5a622b1943fca97ad5a1d41411d00b6452781b1b2c49586d7943"
+    },
+    ".agentbase/roles/integration-engineer.md": {
+      "kind": "file",
+      "sha256": "29c8bd32f6e0e9efa69989b477423fcc243d0c4e8307fe56fbe9e57f8d72b7c2"
+    },
+    ".claude/agents/agentbase-integration-engineer.md": {
+      "kind": "file",
+      "sha256": "68a3610a04ceeba26be94e20f3a3d3ed864dab6cf40c1171802900cf205b5a8f"
+    },
+    ".agentbase/roles/qa-test-engineer.md": {
+      "kind": "file",
+      "sha256": "a117ee30f680d55d3c01f0bd0110e7ca394d018becac25335ff93327234ed612"
+    },
+    ".claude/agents/agentbase-qa-test-engineer.md": {
+      "kind": "file",
+      "sha256": "ef814e1985cdd9ef8bd8283c57985824f5311457c90c6ad50bcd939333c88ee9"
+    },
+    ".agentbase/roles/code-reviewer.md": {
+      "kind": "file",
+      "sha256": "4e04012917c3d81f1e05e8be77f38272e5ba75f88ecf1f40a33a370a62f81f0e"
+    },
+    ".claude/agents/agentbase-code-reviewer.md": {
+      "kind": "file",
+      "sha256": "6d9cc28ae6fb41747033dced72dcef9ed20fea8ef83fd00a66dc67e3165217c6"
+    },
+    ".agentbase/roles/design-reviewer.md": {
+      "kind": "file",
+      "sha256": "212f466fdedd0502a6a677f8e1a3595eeb9d9248386c89d83b176ce2583785a3"
+    },
+    ".claude/agents/agentbase-design-reviewer.md": {
+      "kind": "file",
+      "sha256": "23c29b5609af1b881613ff9334441d909cb4e53b2eca321980cc776bfe7b38ac"
+    },
+    ".agentbase/roles/security-reviewer.md": {
+      "kind": "file",
+      "sha256": "b0fb0f98caa2a9d8729c89d47d42a33e998692aeb28b1252902e50da8cd42b87"
+    },
+    ".claude/agents/agentbase-security-reviewer.md": {
+      "kind": "file",
+      "sha256": "734d3683f414763ec9c24a40187bbaf3869faf90a7258403684d18ce52f8c37b"
+    },
+    ".agentbase/roles/security-test-engineer.md": {
+      "kind": "file",
+      "sha256": "c76e1cc00dab5051824143ff0e1b59c080e6f3816d3a9e7dd235ae70533ab8ec"
+    },
+    ".claude/agents/agentbase-security-test-engineer.md": {
+      "kind": "file",
+      "sha256": "f51c9090c663e42a5d67de164cbd77735c2a0c5742114807ab2eab5d12198798"
+    },
+    ".agentbase/roles/security-verifier.md": {
+      "kind": "file",
+      "sha256": "79da9431031af866ce98d150dd8b6d5c6b13cded7124359f39b19a3c72741c3d"
+    },
+    ".claude/agents/agentbase-security-verifier.md": {
+      "kind": "file",
+      "sha256": "07cd181febb29aeaa572f66b9b3d325a0f218e02a99a56556a5726b14f09d77e"
+    },
+    ".agentbase/roles/debugger.md": {
+      "kind": "file",
+      "sha256": "e984295eff01a014cf9f8efb4cdcde7d738026498b18099c5fba8338b991a599"
+    },
+    ".claude/agents/agentbase-debugger.md": {
+      "kind": "file",
+      "sha256": "6b702258a23d791eaeefe0b07502e258d408ba03851615fb26aa3ecdb760ee7c"
+    },
+    ".agentbase/roles/context-keeper.md": {
+      "kind": "file",
+      "sha256": "e249d1620859d76506902f059276fb3097c3e9e4a331836878d3ead318efd3e6"
+    },
+    ".claude/agents/agentbase-context-keeper.md": {
+      "kind": "file",
+      "sha256": "5cc498c3991373194575492e65305c36d413550e3144382d3e83babf60d19790"
+    },
+    ".agentbase/roles/documentation-engineer.md": {
+      "kind": "file",
+      "sha256": "30e341c8873c9bb8c0a528ccdbdc91e361d5f78db6ca9b7448f6344e7d844d16"
+    },
+    ".claude/agents/agentbase-documentation-engineer.md": {
+      "kind": "file",
+      "sha256": "4d3ec95662dfc7aad2ac4771389895963b0242cfbd34e54ff5718ffb9167b65f"
+    },
+    ".agentbase/roles/architecture-visualizer.md": {
+      "kind": "file",
+      "sha256": "f5130524b04f7ed6af6ff8af3c2ac296c6fc8f29a45893ec1e70f220adee076b"
+    },
+    ".claude/agents/agentbase-architecture-visualizer.md": {
+      "kind": "file",
+      "sha256": "b8abe32046a0a8b3a5cad23762140bac00f57dddaf718f10b00bae0c079f8da8"
+    },
+    ".claude/skills/agentbase-architecture-map/SKILL.md": {
+      "kind": "file",
+      "sha256": "29c2564c99de3d83c58868476f4657d035ab330f0ff0fc21533135abdd1fd139"
+    },
+    ".claude/skills/agentbase-changelog/SKILL.md": {
+      "kind": "file",
+      "sha256": "66e4c10be3c5ae5ad73ad341d403a3fb4327d8e69056e2e3491fc429e5380b2b"
+    },
+    ".claude/skills/agentbase-explain-project/SKILL.md": {
+      "kind": "file",
+      "sha256": "2b559aef3ec2a79a47643da73f6b1dab5247e2a63a22943ade09066d1f6a4668"
+    },
+    ".claude/skills/agentbase-frontend-design/SKILL.md": {
+      "kind": "file",
+      "sha256": "0bd2cd845ddab953131cabc8819218081dcc979cbebf4500c1caa3222ad41340"
+    },
+    ".claude/skills/agentbase-interaction-design/SKILL.md": {
+      "kind": "file",
+      "sha256": "874c05742584a722dd98b6e863a4310cbcf06c951b73ad5a90fa6e92de43091c"
+    },
+    ".claude/skills/agentbase-local-assist/SKILL.md": {
+      "kind": "file",
+      "sha256": "4a2ccc4649e03fe309246e9fdc1ae977003751eea7459c9ab972d89e78a1d05d"
+    },
+    ".claude/skills/agentbase-office/SKILL.md": {
+      "kind": "file",
+      "sha256": "e4a5490845879aa85b446cb287d2e8d098869059c835e8d2465a40ad8a9acc14"
+    },
+    ".claude/skills/agentbase-plan-tasks/SKILL.md": {
+      "kind": "file",
+      "sha256": "3bc0c17c007f0fd572b5b527d5ad270bb8be83339f0f95ce52b15dedd480d647"
+    },
+    ".claude/skills/agentbase-pr-summary/SKILL.md": {
+      "kind": "file",
+      "sha256": "ce878925f546c211ace090fa51d8516ee65535155ad4815603bd1128782b7291"
+    },
+    ".claude/skills/agentbase-prepare-release/SKILL.md": {
+      "kind": "file",
+      "sha256": "e70e4efcb9d2f0706e4a1ec980087772a74393c1dc29702370379bdc027a9cb3"
+    },
+    ".claude/skills/agentbase-security-audit/SKILL.md": {
+      "kind": "file",
+      "sha256": "fff0db524f9fc0e786ebb345f0dd9e3f28934e47e6e5dcf51bfd866a0a17656a"
+    },
+    ".claude/skills/agentbase-security-regression/SKILL.md": {
+      "kind": "file",
+      "sha256": "3081334669d66fd1d404ac06a9262f988c13de2176273eb7811470a31625d2f5"
+    },
+    ".claude/skills/agentbase-session-handoff/SKILL.md": {
+      "kind": "file",
+      "sha256": "a2b4feb761044092602e892838f61226cb8112eab8678ab991580e8fbe026b15"
+    },
+    ".claude/skills/agentbase-sync-memory/SKILL.md": {
+      "kind": "file",
+      "sha256": "2587ae3df797d963bf7510fac59b6f6adf33679920ea1029b73bc0923fa32a47"
+    },
+    ".claude/skills/agentbase-systematic-debugging/SKILL.md": {
+      "kind": "file",
+      "sha256": "c61bd652545519888f1a521fbd4a191c00d13c482f5edca5966904e7d5b1aee8"
+    },
+    ".claude/skills/agentbase-test-driven-development/SKILL.md": {
+      "kind": "file",
+      "sha256": "2ba14ce023edff5d5ba01e7e7a726fac6f36eaf15f2e6b1607d39ee9db074de6"
+    },
+    ".claude/skills/agentbase-verification-before-completion/SKILL.md": {
+      "kind": "file",
+      "sha256": "d410b169a96624897e9faf3653bb113cccaf42c4b931b31dba00fd0a3c86f423"
+    },
+    ".claude/skills/agentbase-verify-change/SKILL.md": {
+      "kind": "file",
+      "sha256": "98a5cb7ea1c41cf057b970adac24a7c14dc7ca1f9eefa0a6821c231028582628"
+    },
+    ".claude/skills/agentbase-verify-security/SKILL.md": {
+      "kind": "file",
+      "sha256": "0d45875bb41c4b14958dbcb01de3f2c737539921f6ad79bed55e353ee9355fec"
+    },
+    ".claude/skills/agentbase-visual-review/SKILL.md": {
+      "kind": "file",
+      "sha256": "72e9736f368ca646b538ab13fde80b60d1ce0bfcca2b5b25098c14cdbd79acfc"
+    },
+    ".claude/skills/agentbase-workflow/SKILL.md": {
+      "kind": "file",
+      "sha256": "f408df3693922afa15412daeafa78aa2b2ef26e1729098037683af6c3f21b037"
+    },
+    "CLAUDE.md": {
+      "kind": "block",
+      "sha256": "6c5cecf370790379be0c61d6f2b8be0339eaa6fe808d19c7d49a565e94e48fbf"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "providers": [
+    "claude"
+  ],
+  "model_policy": "role",
+  "context_profile": "balanced",
+  "context_overrides": {},
+  "execution": {
+    "mode": "sequential",
+    "max_concurrency": 1
+  },
+  "local_model": {
+    "enabled": false,
+    "endpoint": "http://127.0.0.1:11434",
+    "model": "",
+    "timeout_seconds": 30,
+    "max_input_chars": 8000
+  }
+}

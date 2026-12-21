@@ -1,122 +1,131 @@
 # DevTwin: AI Portfolio Assistant
 
-DevTwin is an intelligent RAG (Retrieval-Augmented Generation) system designed to act as a **Technical Recruiter & Advocate**. It ingests your CV (PDF) and scans your **GitHub Public Repositories** to answer questions about your skills, projects, and coding style in depth.
+**English** · [Türkçe](README.tr.md)
 
-Deployed with **Next.js 16**, **React 19**, **Tailwind CSS v4**, **FastAPI**, **LangChain**, and **ChromaDB**.
+DevTwin lets a recruiter ask questions about you. It indexes your CV (PDF) and your public GitHub repositories, then answers with a retrieval-augmented (RAG) pipeline that only cites what it finds there.
 
-<img width="1710" height="938" alt="Ekran Resmi 2025-12-09 11 30 55" src="https://github.com/user-attachments/assets/945fe4b3-3351-48cf-84a0-a395649d586e" />
+![Chat in English](docs/images/chat-en.png)
 
+## Features
 
-## 🚀 Key Features
+- **Grounded answers**: retrieval over your CV and repository READMEs. The model is told to say when there is no evidence.
+- **Five languages**: English, Türkçe, Deutsch, Español and Français, for both the interface and the answers. The browser language is picked by default.
+- **Light and dark themes**, a mobile layout and a history of recent questions.
+- **Runs with one command** through Docker Compose.
 
-*   **Intelligent RAG**: Uses Groq (Llama 3.3) to reason about your experience.
-*   **Recruiter Persona**: The AI proactively advocates for your fitness for a role, citing specific project examples.
-*   **GitHub Auto-Sync**: Automatically fetches your public repositories, extracting READMEs, descriptions, and languages on startup.
-*   **Multi-Language Support**: Seamlessly toggles between **Turkish (TR)** and **English (EN)** for international opportunities.
-*   **Deep Context**: Merges CV data with live code analysis to provide "Connect the Dots" answers (e.g., linking Usage of Kafka to Distributed Systems knowledge).
-*   **Modern Chat UI**: A polished, responsive interface with history, auto-scroll, and language controls.
+| Start screen | Turkish, dark theme | Mobile |
+|---|---|---|
+| ![Start screen](docs/images/home-en.png) | ![Turkish dark theme](docs/images/chat-tr-dark.png) | <img src="docs/images/chat-mobile.png" alt="Mobile layout" width="220"> |
 
-## 🛠 Tech Stack
+<sub>The screenshots use made-up sample answers, not a real candidate.</sub>
 
-*   **Frontend**: Next.js 16, React 19, Tailwind CSS v4, Lucide React, Axios.
-*   **Backend**: FastAPI, LangChain, LangServe.
-*   **AI Engine**: Groq (Llama-3.3-70b-versatile).
-*   **Vector DB**: ChromaDB (with local persistence).
-*   **Infrastructure**: Docker & Docker Compose.
+## Quick start (Docker)
 
-## 🏃‍♂️ Setup & Run
+You need Docker and a free [Groq API key](https://console.groq.com/keys).
 
-### 1. Prerequisites
-*   Docker & Docker Compose installed.
-*   A [GitHub Token](https://github.com/settings/tokens) (Public Repo scope).
-*   A [Groq API Key](https://console.groq.com/keys).
-
-### 2. Clone & Configure
 ```bash
-git clone https://github.com/your-username/DevTwin.git
+git clone https://github.com/enestsc/DevTwin.git
 cd DevTwin
+cp .env.example .env
 ```
 
-Create a `.env` file in the root directory:
+Fill in `GROQ_API_KEY`, `GITHUB_USERNAME`, `CANDIDATE_NAME` and (recommended) `GITHUB_TOKEN` in `.env`, save your CV as `cv/cv.pdf`, then run:
+
 ```bash
-GROQ_API_KEY=gsk_your_key_here
-GITHUB_TOKEN=ghp_your_token_here
-GITHUB_USERNAME=your_github_username
+docker compose up --build
 ```
 
-### 3. Run with Docker
+- App: <http://localhost:3000>
+- API docs: <http://localhost:8000/docs>
+
+The first start downloads the embedding model and indexes your data, so the API takes a few minutes to answer. The index is rebuilt on every backend start: `docker compose restart backend` picks up a new CV or new repositories.
+
+## Run without Docker
+
+Needs Python 3.11+ and Node.js 20.9+.
+
 ```bash
-# Builds images and starts containers
-docker-compose up --build
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r backend/requirements.txt
+cd backend
+python ingest.py
+uvicorn main:app --port 8000
 ```
-*   **Frontend**: [http://localhost:3000](http://localhost:3000)
-*   **Backend API**: [http://localhost:8000/docs](http://localhost:8000/docs)
 
-### 4. Data Ingestion
-On startup, the backend will:
-1.  Fetch all public repos for `GITHUB_USERNAME`.
-2.  Save a raw dump to `./data/github_raw.json`.
-3.  Generate a report at `./data/ingestion_report.md`.
-4.  Ingest everything into ChromaDB.
+In a second terminal:
 
-## 🏗 Architecture
+```bash
+cd frontend
+npm ci
+npm run dev
+```
+
+## Configuration
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `GROQ_API_KEY` | (required) | Access to the language model |
+| `GITHUB_USERNAME` | (empty) | Whose public repositories to index |
+| `GITHUB_TOKEN` | (empty) | Recommended. Without it GitHub allows 60 requests an hour, about one indexing run |
+| `GITHUB_INCLUDE_FORKS` | `false` | Also index forked repositories |
+| `CANDIDATE_NAME` | `the candidate` | Name used in answers |
+| `GROQ_MODEL` | `openai/gpt-oss-120b` | See [Groq models](https://console.groq.com/docs/models) |
+| `RETRIEVAL_K` | `15` | Text chunks sent to the model per question |
+| `CORS_ORIGINS` | `http://localhost:3000` | Comma-separated origins allowed to call the API |
+| `NEXT_PUBLIC_API_URL` | `http://localhost:8000` | API address used by the browser (set at build time) |
+
+## Architecture
 
 ```mermaid
-    graph TD
-    %% --- Renk ve Stil Tanımları ---
-    classDef user fill:#212121,stroke:#fff,stroke-width:2px,color:#fff;
-    classDef frontend fill:#0288d1,stroke:#01579b,stroke-width:2px,color:#fff;
-    classDef backend fill:#2e7d32,stroke:#1b5e20,stroke-width:2px,color:#fff;
-    classDef db fill:#f57c00,stroke:#e65100,stroke-width:2px,color:#fff;
-    classDef ai fill:#7b1fa2,stroke:#4a148c,stroke-width:2px,color:#fff;
-    classDef external fill:#546e7a,stroke:#37474f,stroke-width:2px,stroke-dasharray: 5 5,color:#fff;
-
-    %% --- Düğümler (Kutucuklar - Çift Tırnak İçinde) ---
-    User((👤 User / Recruiter)):::user
-    
-    subgraph "Docker Container: Frontend"
-        UI["💻 Next.js UI <br/> <i>(Chat Interface)</i>"]:::frontend
-    end
-
-    subgraph "Docker Container: Backend"
-        API["⚙️ FastAPI Server"]:::backend
-        Orchestrator["🦜 LangChain Agent <br/> <i>(RAG Logic)</i>"]:::backend
-        Ingest["🐍 Ingestion Script <br/> <i>(Runs on Startup)</i>"]:::backend
-    end
-
-    subgraph "Local Storage (Persistent Volumes)"
-        Chroma[("🔹 ChromaDB <br/> <i>Vector Store</i>")]:::db
-        SQLite[("🗄️ SQLite <br/> <i>Chat History</i>")]:::db
-    end
-
-    subgraph "External Cloud Services"
-        Groq["⚡ Groq LPU <br/> <i>Llama 3.3 Model</i>"]:::ai
-        GitHub["🐙 GitHub API <br/> <i>Public Repos</i>"]:::external
-        PDF["📄 CV.pdf <br/> <i>Local File</i>"]:::external
-    end
-
-    %% --- Bağlantılar: Sohbet Akışı ---
-    User <-->|"1. Type Message"| UI
-    UI <-->|"2. POST /chat (JSON)"| API
-    API <-->|"3. Invoke Chain"| Orchestrator
-    
-    Orchestrator -->|"4. Similarity Search"| Chroma
-    Chroma -->|"5. Retrieved Context"| Orchestrator
-    
-    Orchestrator -->|"6. Read/Write"| SQLite
-    
-    Orchestrator -->|"7. Prompt + Context"| Groq
-    Groq -->|"8. Generated Answer"| Orchestrator
-    
-    %% --- Bağlantılar: Veri Yükleme Akışı ---
-    GitHub -.->|"Fetch Repos"| Ingest
-    PDF -.->|"Parse Text"| Ingest
-    Ingest -.->|"Embed & Upsert"| Chroma
-
-    %% --- Stil Ayarları (İndeksler Düzeltildi: 0-10 arası) ---
-    %% Turuncu (Ingestion) Linkler: 8, 9, 10
-    linkStyle 8,9,10 stroke:#f57c00,stroke-width:2px,stroke-dasharray: 5 5;
-    
-    %% Mor (AI) Linkler: 6, 7
-    linkStyle 6,7 stroke:#7b1fa2,stroke-width:2px;
+flowchart LR
+    User((Visitor)) <--> UI[Next.js UI]
+    UI <-->|/chat, /history| API[FastAPI]
+    API -->|retrieve| Chroma[(ChromaDB)]
+    API -->|prompt + context| Groq[Groq LLM]
+    API <--> SQLite[(SQLite history)]
+    CV[cv.pdf] -.-> Ingest[ingest.py]
+    GitHub[GitHub API] -.-> Ingest
+    Ingest -.->|embed| Chroma
 ```
+
+| Path | Contents |
+|---|---|
+| `backend/main.py` | API endpoints |
+| `backend/rag.py` | Prompt and retrieval chain |
+| `backend/ingest.py` | CV and GitHub indexing |
+| `frontend/app/page.tsx` | Chat screen |
+| `frontend/lib/i18n.ts` | Interface translations |
+
+To add a language, add it to `LANGUAGES` in `backend/rag.py` and add a dictionary in `frontend/lib/i18n.ts`.
+
+## Tests
+
+```bash
+pip install -r backend/requirements-dev.txt
+cd backend && pytest
+```
+
+```bash
+cd frontend && npm run lint && npm run build
+```
+
+The backend tests use fake models, so they need no API key.
+
+## Before you make it public
+
+DevTwin has **no authentication**. It is built to run locally. If you expose it on the internet:
+
+- `/history` returns **every visitor's questions** to every other visitor.
+- There is **no rate limit**, so anyone can spend your Groq quota.
+- CV text is sent to Groq as context. Remove your phone number, home address and anything else you do not want repeated.
+
+## Troubleshooting
+
+| Symptom | Cause and fix |
+|---|---|
+| "The assistant is not configured yet" | `GROQ_API_KEY` is missing. Set it in `.env` and restart the backend. |
+| "Something went wrong" | See `docker compose logs backend`. Common causes: invalid key, retired model, rate limit (lower `RETRIEVAL_K`). |
+| Answers ignore your CV | Check that the file is `cv/cv.pdf` and restart the backend. Without `GITHUB_TOKEN`, a restart within the hour can hit the rate limit and keep the old index, so set a token. |
+| "port is already allocated" | Set `BACKEND_PORT` / `FRONTEND_PORT` in `.env`, and update `NEXT_PUBLIC_API_URL` and `CORS_ORIGINS` to match. |
+| Old chat history is missing | It now lives in `data/chat_history.db`. Move your old `backend/chat_history.db` there. |

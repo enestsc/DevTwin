@@ -120,3 +120,18 @@
     @apply bg-background text-foreground;
   }
 }
+
+.dark {
+  color-scheme: dark;
+}
+
+/* Assistant answers are Markdown. */
+.markdown > * + * { margin-top: 0.75rem; }
+.markdown :is(ul, ol) { padding-inline-start: 1.25rem; }
+.markdown ul { list-style: disc; }
+.markdown ol { list-style: decimal; }
+.markdown li + li { margin-top: 0.25rem; }
+.markdown :is(h1, h2, h3, h4) { font-weight: 600; }
+.markdown a { text-decoration: underline; }
+.markdown code { font-family: var(--font-mono); font-size: 0.875em; }
+.markdown pre { overflow-x: auto; border-radius: var(--radius); background: var(--muted); padding: 0.75rem; }

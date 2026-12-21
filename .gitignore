@@ -1,35 +1,40 @@
-# Environment Variables
+# Environment variables
 .env
+.env.local
 
-# Dependencies
+# Dependencies and caches
 node_modules/
+.venv/
 venv/
 __pycache__/
 *.pyc
+.pytest_cache/
 
-# Database & Storage
+# Local data
+data/
 backend/chroma_db/
 backend/chat_history.db
 *.sqlite3
 
-# OS Files
-.DS_Store
-Thumbs.db
-
-# Project Specific
-
-.gemini/
-.idea/
-.vscode/
-build/
-dist/
-.next/
-coverage/
+# Your CV stays on your machine
 cv/*
 !cv/.gitkeep
 cv.pdf
 
-# User Specific
+# Editors and OS
+.idea/
+.vscode/
+.gemini/
+.DS_Store
+Thumbs.db
+
+# Build output
+build/
+dist/
+.next/
+coverage/
+
+# Local assistant notes
 memory-bank/
-data/*.json
-data/*.md
+.claude/settings.local.json
+*.tsbuildinfo

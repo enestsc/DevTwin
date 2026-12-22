@@ -1,15 +1,16 @@
 "use client"
 
 import * as React from "react"
-import { Bot, History, Loader2, Moon, Send, SquarePen, Sun, X } from "lucide-react"
+import { ArrowUp, Bot, BriefcaseBusiness, FolderGit2, Globe, History, MessageSquare, Moon, SquarePen, Sun, UserRound, X } from "lucide-react"
 
 import { ChatMessage, type Message } from "@/components/chat-message"
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
 import { ApiError, getHistory, sendMessage, type HistoryItem } from "@/lib/api"
 import { dictionaries, isLanguage, LANGUAGES } from "@/lib/i18n"
 import { toggleTheme, useLanguage } from "@/lib/preferences"
 import { cn } from "@/lib/utils"
+
+const SUGGESTION_ICONS = [UserRound, FolderGit2, BriefcaseBusiness]
 
 export default function ChatPage() {
   const [language, setLanguage] = useLanguage()
@@ -21,6 +22,21 @@ export default function ChatPage() {
   const [history, setHistory] = React.useState<HistoryItem[]>([])
   const [historyOpen, setHistoryOpen] = React.useState(false)
   const endRef = React.useRef<HTMLDivElement>(null)
+  const historyButtonRef = React.useRef<HTMLButtonElement>(null)
+  const closeButtonRef = React.useRef<HTMLButtonElement>(null)
+
+  const closeHistory = React.useCallback(() => {
+    setHistoryOpen(false)
+    historyButtonRef.current?.focus()
+  }, [])
+
+  React.useEffect(() => {
+    if (!historyOpen) return
+    closeButtonRef.current?.focus()
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && closeHistory()
+    window.addEventListener("keydown", onKey)
+    return () => window.removeEventListener("keydown", onKey)
+  }, [historyOpen, closeHistory])
 
   const refreshHistory = React.useCallback(() => {
     getHistory()
@@ -38,12 +54,13 @@ export default function ChatPage() {
     if (messages.length) endRef.current?.scrollIntoView({ behavior: "smooth" })
   }, [messages, loading])
 
-  const ask = async (text: string) => {
+  const ask = async (text: string, retry = false) => {
     const question = text.trim()
     if (!question || loading) return
 
-    setMessages((prev) => [...prev, { role: "user", content: question }])
-    setInput("")
+    // A retry replaces the failed reply instead of repeating the question.
+    setMessages((prev) => (retry ? prev.slice(0, -1) : [...prev, { role: "user", content: question }]))
+    if (!retry) setInput("")
     setLoading(true)
     try {
       const { answer } = await sendMessage(question, language)
@@ -63,14 +80,17 @@ export default function ChatPage() {
       { role: "user", content: item.user_query },
       { role: "bot", content: item.bot_response },
     ])
-    setHistoryOpen(false)
+    if (historyOpen) closeHistory()
   }
+
+  const lastQuestion = messages.findLast((m) => m.role === "user")?.content
 
   return (
     <div className="flex h-dvh w-full flex-col overflow-hidden bg-background font-sans text-foreground">
-      <header className="flex h-16 flex-none items-center justify-between gap-2 border-b px-3 shadow-sm md:px-6">
+      <header className="flex h-16 flex-none items-center justify-between gap-2 border-b bg-card/70 px-3 backdrop-blur md:px-5">
         <div className="flex min-w-0 items-center gap-2 md:gap-3">
           <Button
+            ref={historyButtonRef}
             variant="ghost"
             size="icon"
             className="md:hidden"
@@ -80,11 +100,11 @@ export default function ChatPage() {
           >
             <History />
           </Button>
-          <div className="hidden rounded-lg bg-primary/10 p-2 sm:block">
-            <Bot className="size-6 text-primary" aria-hidden />
+          <div className="brand-mark hidden size-9 items-center justify-center rounded-xl shadow-md shadow-primary/25 sm:flex">
+            <Bot className="size-5" aria-hidden />
           </div>
           <div className="min-w-0">
-            <h1 className="text-lg font-bold leading-tight">DevTwin</h1>
+            <h1 className="text-[17px] font-semibold leading-tight tracking-tight">DevTwin</h1>
             <p className="truncate text-xs text-muted-foreground">{t.subtitle}</p>
           </div>
         </div>
@@ -93,6 +113,7 @@ export default function ChatPage() {
           <Button
             variant="ghost"
             size="icon"
+            className="rounded-full"
             aria-label={t.newChat}
             title={t.newChat}
             disabled={loading}
@@ -100,90 +121,135 @@ export default function ChatPage() {
           >
             <SquarePen />
           </Button>
-          <Button variant="ghost" size="icon" aria-label={t.theme} title={t.theme} onClick={toggleTheme}>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="rounded-full"
+            aria-label={t.theme}
+            title={t.theme}
+            onClick={toggleTheme}
+          >
             <Moon className="dark:hidden" />
             <Sun className="hidden dark:block" />
           </Button>
-          <select
-            aria-label={t.language}
-            value={language}
-            onChange={(e) => isLanguage(e.target.value) && setLanguage(e.target.value)}
-            className="h-9 rounded-md border bg-background px-2 text-sm outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
-          >
-            {Object.entries(LANGUAGES).map(([code, name]) => (
-              <option key={code} value={code}>
-                {name}
-              </option>
-            ))}
-          </select>
+          <div className="relative">
+            <Globe aria-hidden className="pointer-events-none absolute left-3 top-2.5 size-4 text-muted-foreground" />
+            <select
+              aria-label={t.language}
+              value={language}
+              onChange={(e) => isLanguage(e.target.value) && setLanguage(e.target.value)}
+              className="h-9 appearance-none rounded-full border bg-card pl-9 pr-4 text-sm shadow-xs outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+            >
+              {Object.entries(LANGUAGES).map(([code, name]) => (
+                <option key={code} value={code}>
+                  {name}
+                </option>
+              ))}
+            </select>
+          </div>
         </div>
       </header>
 
       <div className="relative flex flex-1 overflow-hidden">
+        {historyOpen && (
+          <div aria-hidden className="absolute inset-0 z-10 bg-black/40 md:hidden" onClick={closeHistory} />
+        )}
         <aside
           className={cn(
-            "w-64 flex-none flex-col overflow-hidden border-r bg-muted md:flex md:bg-muted/20",
-            historyOpen ? "absolute inset-y-0 left-0 z-20 flex shadow-xl md:static md:shadow-none" : "hidden"
+            "w-72 flex-none flex-col overflow-hidden border-r bg-card md:flex md:bg-card/50",
+            historyOpen ? "absolute inset-y-0 left-0 z-20 flex shadow-2xl md:static md:shadow-none" : "hidden"
           )}
         >
-          <div className="flex h-12 flex-none items-center justify-between border-b pl-4 pr-2 text-sm font-semibold">
-            <span>{t.history}</span>
+          <div className="flex h-14 flex-none items-center justify-between pl-5 pr-3">
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t.history}</h2>
             <Button
+              ref={closeButtonRef}
               variant="ghost"
               size="icon"
               className="md:hidden"
               aria-label={t.close}
-              onClick={() => setHistoryOpen(false)}
+              onClick={closeHistory}
             >
               <X />
             </Button>
           </div>
-          <ul className="flex-1 space-y-1 overflow-y-auto p-2">
+          <ul className="flex-1 space-y-0.5 overflow-y-auto px-3 pb-3">
             {history.length === 0 && <li className="p-2 text-xs text-muted-foreground">{t.emptyHistory}</li>}
             {history.map((item) => (
               <li key={item.id}>
                 <Button
                   variant="ghost"
-                  className="block h-9 w-full truncate px-3 text-left"
+                  className="h-10 w-full justify-start gap-2.5 rounded-xl px-3 font-normal"
                   disabled={loading}
                   title={item.user_query}
                   onClick={() => openHistoryItem(item)}
                 >
-                  {item.user_query}
+                  <MessageSquare aria-hidden className="size-4 text-muted-foreground" />
+                  <span className="truncate">{item.user_query}</span>
                 </Button>
               </li>
             ))}
           </ul>
         </aside>
 
-        <main className="flex min-w-0 flex-1 flex-col overflow-hidden">
-          <div className="flex-1 overflow-y-auto p-4 md:p-6" role="log" aria-live="polite">
+        <main className="app-glow flex min-w-0 flex-1 flex-col overflow-hidden">
+          <div className="flex-1 overflow-y-auto p-4 md:p-8" role="log" aria-live="polite">
             {messages.length === 0 ? (
-              <div className="mx-auto flex min-h-full max-w-xl flex-col items-center justify-center text-center">
-                <h2 className="text-2xl font-semibold text-balance">{t.emptyTitle}</h2>
-                <p className="mt-2 text-sm text-muted-foreground text-balance">{t.emptyBody}</p>
-                <div className="mt-6 flex w-full flex-col gap-2">
-                  {t.suggestions.map((suggestion) => (
-                    <Button
-                      key={suggestion}
-                      variant="outline"
-                      className="h-auto justify-start whitespace-normal rounded-xl px-4 py-3 text-left"
-                      onClick={() => ask(suggestion)}
-                    >
-                      {suggestion}
-                    </Button>
-                  ))}
+              <div className="mx-auto flex min-h-full max-w-3xl flex-col items-center justify-center py-4 text-center">
+                <div className="brand-mark mb-5 flex size-14 items-center justify-center rounded-2xl shadow-xl shadow-primary/30">
+                  <Bot className="size-7" aria-hidden />
+                </div>
+                <h2 className="text-balance text-3xl font-semibold tracking-tight md:text-4xl">{t.emptyTitle}</h2>
+                <p className="mt-3 max-w-md text-balance text-sm text-muted-foreground md:text-base">{t.emptyBody}</p>
+                <div className="mt-8 grid w-full gap-3 md:grid-cols-3">
+                  {t.suggestions.map((suggestion, index) => {
+                    const Icon = SUGGESTION_ICONS[index]
+                    return (
+                      <button
+                        key={suggestion}
+                        type="button"
+                        onClick={() => ask(suggestion)}
+                        className="group flex flex-col gap-2 rounded-2xl border bg-card p-4 text-left shadow-sm outline-none transition hover:border-primary/50 hover:shadow-md focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                      >
+                        <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-primary">
+                          <Icon className="size-4" aria-hidden />
+                          {t.categories[index]}
+                        </span>
+                        <span className="text-sm leading-snug">{suggestion}</span>
+                      </button>
+                    )
+                  })}
                 </div>
               </div>
             ) : (
               <div className="mx-auto max-w-3xl space-y-6 pb-4">
                 {messages.map((message, index) => (
-                  <ChatMessage key={index} {...message} />
+                  <ChatMessage
+                    key={index}
+                    {...message}
+                    t={t}
+                    onRetry={
+                      index === messages.length - 1 && lastQuestion ? () => ask(lastQuestion, true) : undefined
+                    }
+                  />
                 ))}
                 {loading && (
-                  <div className="flex items-center gap-2 pl-12 text-sm text-muted-foreground">
-                    <Loader2 className="size-4 animate-spin" aria-hidden />
-                    {t.thinking}
+                  <div className="flex items-center gap-3 md:gap-4">
+                    <div aria-hidden className="brand-mark flex size-8 items-center justify-center rounded-xl">
+                      <Bot size={16} />
+                    </div>
+                    <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                      <span aria-hidden className="flex gap-1">
+                        {[0, 150, 300].map((delay) => (
+                          <span
+                            key={delay}
+                            className="size-1.5 animate-bounce rounded-full bg-primary"
+                            style={{ animationDelay: `${delay}ms` }}
+                          />
+                        ))}
+                      </span>
+                      {t.thinking}
+                    </div>
                   </div>
                 )}
                 <div ref={endRef} />
@@ -191,34 +257,38 @@ export default function ChatPage() {
             )}
           </div>
 
-          <div className="flex-none border-t p-4">
+          <div className="flex-none px-4 pb-3 pt-1">
             <form
-              className="relative mx-auto max-w-3xl"
+              className="mx-auto flex max-w-3xl items-end gap-2 rounded-3xl border bg-card p-2 shadow-lg shadow-primary/5 transition focus-within:border-primary/50 focus-within:ring-[3px] focus-within:ring-ring/25"
               onSubmit={(e) => {
                 e.preventDefault()
                 ask(input)
               }}
             >
-              <Input
+              <textarea
                 aria-label={t.placeholder}
                 placeholder={t.placeholder}
                 value={input}
+                rows={1}
                 maxLength={2000}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={(e) => {
-                  // Enter confirms an IME composition (CJK input); don't send then.
-                  if (e.key === "Enter" && e.nativeEvent.isComposing) e.preventDefault()
+                  // Enter sends, Shift+Enter breaks the line. While an IME is
+                  // composing (CJK input), Enter only confirms the composition.
+                  if (e.key !== "Enter" || e.shiftKey || e.nativeEvent.isComposing) return
+                  e.preventDefault()
+                  ask(input)
                 }}
-                className="h-12 rounded-full pl-4 pr-14 shadow-sm"
+                className="field-sizing-content max-h-40 min-h-10 flex-1 resize-none bg-transparent px-3 py-2 text-base outline-none placeholder:text-muted-foreground md:text-[15px]"
               />
               <Button
                 type="submit"
                 size="icon"
                 aria-label={t.send}
                 disabled={loading || !input.trim()}
-                className="absolute right-1 top-1 size-10 rounded-full"
+                className="size-10 rounded-full"
               >
-                <Send />
+                <ArrowUp />
               </Button>
             </form>
             <p className="mt-2 text-center text-[11px] text-muted-foreground">{t.disclaimer}</p>

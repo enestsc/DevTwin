@@ -35,6 +35,10 @@ const en = {
   theme: "Toggle dark mode",
   openHistory: "Show recent questions",
   close: "Close",
+  copy: "Copy",
+  copied: "Copied",
+  retry: "Try again",
+  categories: ["Profile", "Projects", "Role fit"],
 }
 
 export type Dictionary = typeof en
@@ -61,6 +65,10 @@ const tr: Dictionary = {
   theme: "Koyu temayı aç/kapat",
   openHistory: "Son soruları göster",
   close: "Kapat",
+  copy: "Kopyala",
+  copied: "Kopyalandı",
+  retry: "Tekrar dene",
+  categories: ["Profil", "Projeler", "Role uygunluk"],
 }
 
 const de: Dictionary = {
@@ -85,6 +93,10 @@ const de: Dictionary = {
   theme: "Dunkelmodus umschalten",
   openHistory: "Letzte Fragen anzeigen",
   close: "Schließen",
+  copy: "Kopieren",
+  copied: "Kopiert",
+  retry: "Erneut versuchen",
+  categories: ["Profil", "Projekte", "Eignung"],
 }
 
 const es: Dictionary = {
@@ -109,6 +121,10 @@ const es: Dictionary = {
   theme: "Cambiar modo oscuro",
   openHistory: "Ver preguntas recientes",
   close: "Cerrar",
+  copy: "Copiar",
+  copied: "Copiado",
+  retry: "Reintentar",
+  categories: ["Perfil", "Proyectos", "Encaje"],
 }
 
 const fr: Dictionary = {
@@ -133,6 +149,10 @@ const fr: Dictionary = {
   theme: "Activer ou désactiver le mode sombre",
   openHistory: "Afficher les questions récentes",
   close: "Fermer",
+  copy: "Copier",
+  copied: "Copié",
+  retry: "Réessayer",
+  categories: ["Profil", "Projets", "Adéquation"],
 }
 
 export const dictionaries: Record<Language, Dictionary> = { en, tr, de, es, fr }

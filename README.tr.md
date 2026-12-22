@@ -2,9 +2,12 @@
 
 [English](README.md) · **Türkçe**
 
-DevTwin, işe alımcıların sizin hakkınızda soru sormasını sağlar. CV'nizi (PDF) ve herkese açık GitHub depolarınızı indeksler, ardından yalnızca orada bulduklarına dayanarak (RAG) cevap verir.
+[![CI](https://github.com/enestsc/DevTwin/actions/workflows/ci.yml/badge.svg)](https://github.com/enestsc/DevTwin/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-![Koyu temada Türkçe sohbet](docs/images/chat-tr-dark.png)
+![Masaüstü ve mobilde DevTwin](docs/images/hero.png)
+
+DevTwin, işe alımcıların sizin hakkınızda soru sormasını sağlar. CV'nizi (PDF) ve herkese açık GitHub depolarınızı indeksler, ardından yalnızca orada bulduklarına dayanarak (RAG) cevap verir.
 
 ## Özellikler
 
@@ -13,7 +16,13 @@ DevTwin, işe alımcıların sizin hakkınızda soru sormasını sağlar. CV'niz
 - **Açık ve koyu tema**, mobil görünüm ve son sorular listesi.
 - Docker Compose ile **tek komutla çalışır**.
 
-<sub>Ekran görüntülerindeki cevaplar uydurma örnektir, gerçek bir adaya ait değildir.</sub>
+## Ekran görüntüleri
+
+![İngilizce açılış ekranı ve koyu temada Türkçe sohbet](docs/images/themes.png)
+
+![Mobilde Almanca, İspanyolca ve Fransızca](docs/images/languages.png)
+
+<sub>Görüntülerdeki cevaplar uydurma örnektir; gerçek bir adaya ya da gerçek model çıktısına ait değildir.</sub>
 
 ## Hızlı başlangıç (Docker)
 
@@ -45,3 +54,7 @@ DevTwin'de **kimlik doğrulama yoktur**, yerelde çalışmak için yapılmışt�
 - `/history` **her ziyaretçinin sorularını** diğer herkese gösterir.
 - **İstek sınırı yoktur**, herkes Groq kotanızı harcayabilir.
 - CV metni bağlam olarak Groq'a gönderilir. Telefon, adres gibi tekrar edilmesini istemediğiniz bilgileri çıkarın.
+
+## Lisans
+
+[MIT](LICENSE)

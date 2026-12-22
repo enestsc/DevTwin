@@ -2,9 +2,12 @@
 
 **English** · [Türkçe](README.tr.md)
 
-DevTwin lets a recruiter ask questions about you. It indexes your CV (PDF) and your public GitHub repositories, then answers with a retrieval-augmented (RAG) pipeline that only cites what it finds there.
+[![CI](https://github.com/enestsc/DevTwin/actions/workflows/ci.yml/badge.svg)](https://github.com/enestsc/DevTwin/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-![Chat in English](docs/images/chat-en.png)
+![DevTwin on desktop and mobile](docs/images/hero.png)
+
+DevTwin lets a recruiter ask questions about you. It indexes your CV (PDF) and your public GitHub repositories, then answers with a retrieval-augmented (RAG) pipeline that only cites what it finds there.
 
 ## Features
 
@@ -13,11 +16,17 @@ DevTwin lets a recruiter ask questions about you. It indexes your CV (PDF) and y
 - **Light and dark themes**, a mobile layout and a history of recent questions.
 - **Runs with one command** through Docker Compose.
 
-| Start screen | Turkish, dark theme | Mobile |
-|---|---|---|
-| ![Start screen](docs/images/home-en.png) | ![Turkish dark theme](docs/images/chat-tr-dark.png) | <img src="docs/images/chat-mobile.png" alt="Mobile layout" width="220"> |
+## Screenshots
 
-<sub>The screenshots use made-up sample answers, not a real candidate.</sub>
+**Light and dark**
+
+![Start screen in English and a Turkish chat in dark theme](docs/images/themes.png)
+
+**Every language, on mobile too**
+
+![German, Spanish and French on mobile](docs/images/languages.png)
+
+<sub>All screenshots use made-up sample answers, not a real candidate or real model output.</sub>
 
 ## Quick start (Docker)
 
@@ -129,3 +138,7 @@ DevTwin has **no authentication**. It is built to run locally. If you expose it 
 | Answers ignore your CV | Check that the file is `cv/cv.pdf` and restart the backend. Without `GITHUB_TOKEN`, a restart within the hour can hit the rate limit and keep the old index, so set a token. |
 | "port is already allocated" | Set `BACKEND_PORT` / `FRONTEND_PORT` in `.env`, and update `NEXT_PUBLIC_API_URL` and `CORS_ORIGINS` to match. |
 | Old chat history is missing | It now lives in `data/chat_history.db`. Move your old `backend/chat_history.db` there. |
+
+## License
+
+[MIT](LICENSE)
